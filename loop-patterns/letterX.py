@@ -9,4 +9,4 @@ if n >= 3 and n % 2 == 1:
                 print(' ', end="")
         print()
 else:
-    print("N must be a odd number at least 3 to form a valid N-shape.")
+    print("X must be an odd number at least 3 to form a valid X-shape.")
