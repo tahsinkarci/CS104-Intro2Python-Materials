@@ -2,7 +2,7 @@
 <html lang="en">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta charset="utf-8">
-<title>K and N Gap Graphs</title>
+<title>K, N and X Gap Graphs</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -10,18 +10,12 @@
 <style>
 /* Layout: graph-paper lab bench. Controls on top, code beside its graph, then console / state / notes. */
 :root{
-  --paper:#f4f7fb; --card:#ffffff; --grid:#e3e9f2; --grid2:#d3dce8; --ink:#17212e; --muted:#5a6779;
-  --dec:#d6453a; --inc:#2c6cd4; --wall:#178a73; --hl:#fff1b8; --hlbar:#e8b400; --miss:#f6f8fb;
+  --paper:#f7f7f5; --card:#ffffff; --grid:#ebebe8; --grid2:#d9d9d5; --ink:#1c1c1c; --muted:#616161;
+  --dec:#d6453a; --inc:#2c6cd4; --wall:#178a73; --hl:#fff1b8; --hlbar:#e8b400; --miss:#f6f6f4;
   --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --mono:"JetBrains Mono", Consolas, "Courier New", monospace;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --paper:#0d1828; --card:#122136; --grid:#172a44; --grid2:#24395a; --ink:#e4ecf7; --muted:#93a4bb;
-  --dec:#ff7b6e; --inc:#6ea8ff; --wall:#4fd1b5; --hl:#2c3a2a; --hlbar:#e8c043; --miss:#0f1c2f; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --paper:#0d1828; --card:#122136; --grid:#172a44; --grid2:#24395a; --ink:#e4ecf7; --muted:#93a4bb;
-  --dec:#ff7b6e; --inc:#6ea8ff; --wall:#4fd1b5; --hl:#2c3a2a; --hlbar:#e8c043; --miss:#0f1c2f; color-scheme:dark}
 
 html,body{min-height:100%}
 body{background:var(--paper);color:var(--ink);font:15px/1.5 var(--body);
@@ -122,7 +116,7 @@ body{margin:0}
 .legend i{width:16px;height:4px;border-radius:2px;display:inline-block}
 .c-dec{background:var(--dec)} .c-inc{background:var(--inc)} .c-wall{background:var(--wall)}
 svg text{font-family:var(--mono)}
-.code,.con,.notes code,.ln .ev,.vars{font-variant-ligatures:none}
+.code,.con,.notes code,.ln .ev,.vars{font-variant-ligatures:none;font-feature-settings:"calt" 0,"liga" 0}
 .gl{stroke:var(--grid);stroke-width:1}
 .ax{stroke:var(--muted);stroke-width:1.2}
 .tl{fill:var(--muted);font-size:11px}
@@ -145,6 +139,7 @@ svg text{font-family:var(--mono)}
 .k-border{fill:color-mix(in srgb,var(--ink) 9%,var(--card))}
 .k-wall{fill:color-mix(in srgb,var(--wall) 24%,var(--card))}
 .k-diag{fill:color-mix(in srgb,var(--inc) 24%,var(--card))}
+.k-anti{fill:color-mix(in srgb,var(--dec) 22%,var(--card))}
 .cur{fill:none;stroke:var(--hlbar);stroke-width:3}
 .cch{font-size:17px;font-weight:600;text-anchor:middle;dominant-baseline:central}
 @keyframes pop{0%{transform:scale(0)}100%{transform:scale(1)}}
@@ -193,12 +188,14 @@ svg text{font-family:var(--mono)}
 .keys{font-size:12px;color:var(--muted)}
 .keys kbd{font:11px var(--mono);border:1px solid var(--grid2);border-bottom-width:2px;border-radius:4px;padding:0 4px;background:var(--card)}
 @media (prefers-reduced-motion: reduce){.new,.ring,.con .fresh,.vars dd.chg,.caret{animation:none}}
+/* Monospace text keeps == and >= as separate characters (must come after every font: shorthand). */
+.code,.con,.ln .ev,.vars,.vars dd,.notes code,.keys kbd,.shape pre,code,kbd,pre{font-variant-ligatures:none;font-feature-settings:"calt" 0,"liga" 0}
 </style>
 
 <div class="wrap">
   <header>
     <div class="brand">
-      <h1 title="The number of spaces in each row follows a line that goes down, up, or stays flat.">K and N <span class="d">Gap</span> <span class="i">Graphs</span></h1>
+      <h1 title="The number of spaces in each row follows a line that goes down, up, or stays flat.">K, N and X <span class="d">Gap</span> <span class="i">Graphs</span></h1>
       <div class="credit">
         <span>by <b class="who">Tahsin Karcı</b> · For any inconvenience or suggestion: <a href="mailto:tahsin.karci@ozu.edu.tr">tahsin.karci@ozu.edu.tr</a></span>
         <span class="by">Animated by Claude <svg class="mascot" viewBox="0 0 12 10" shape-rendering="crispEdges" aria-hidden="true"><g fill="var(--claude)"><rect x="2" y="1" width="8" height="6"/><rect x="0" y="3" width="2" height="2"/><rect x="10" y="3" width="2" height="2"/><rect x="2" y="7" width="1" height="2"/><rect x="4" y="7" width="1" height="2"/><rect x="7" y="7" width="1" height="2"/><rect x="9" y="7" width="1" height="2"/></g><g fill="var(--shades)"><rect x="4" y="2" width="1" height="2"/><rect x="7" y="2" width="1" height="2"/></g></svg></span>
@@ -361,7 +358,19 @@ else:
                 print("*", end="")
             else:
                 print(" ", end="")
-        print()`
+        print()`,
+x1:`n = int(input("Enter the value of X (height of the X-shape): "))
+
+if n >= 3 and n % 2 == 1:
+    for i in range(n):
+        for j in range(n):
+            if j == i or j == n-i-1:
+                print('*', end="")
+            else:
+                print(' ', end="")
+        print()
+else:
+    print("X must be an odd number at least 3 to form a valid X-shape.")`
 };
 
 // Short versions shown on screen: same code, only a few short comments.
@@ -442,7 +451,8 @@ else:
                 print("*", end="")
             else:
                 print(" ", end="")
-        print()`
+        print()`,
+x1: SRC.x1
 };
 
 // Match each short line to its line number in the real file.
@@ -560,6 +570,36 @@ function bN3(n){
   S.push({line:null, done:true, note:`Done. Two constant lines (the walls) plus one increasing line (the diagonal) make the N.`, snd:['done']});
   return S;
 }
+function bX(n){
+  const S = [], ok = n >= 3 && n % 2 === 1, c = Math.floor(n/2);
+  S.push({line:1, ev:`n = ${n}`, vars:{n, 'n % 2':n%2}, out:[o(`Enter the value of X (height of the X-shape): ${n}\n`,'in')], note:`Read n = ${n}. The X needs a single center cell, so n has to be odd.`, snd:['input']});
+  S.push({line:3, ev:`${n} >= 3 and ${n} % 2 == 1  →  ${n>=3?'True':'False'} and ${n%2===1?'True':'False'}  →  ${ok?'True':'False'}`, branch:'grid',
+    note: ok ? `n = ${n} is odd and at least 3, so the grid is drawn.` : `n = ${n} is even, so the check fails and the else branch runs. Set the size to an odd number to draw the X.`, snd:[ok?'condT':'condF']});
+  if (!ok){
+    S.push({line:12, ev:`print("X must be an odd number …")`, out:[o('X must be an odd number at least 3 to form a valid X-shape.\n')], snd:['buzz']});
+    S.push({line:null, done:true, note:`Done. Even n never reaches the loops, so nothing is drawn. Try n = 3, 5, 7 or 9.`, snd:['done']});
+    return S;
+  }
+  for (let i=0;i<n;i++){
+    const a = n-i-1;
+    S.push({line:4, ev:`i = ${i}`, vars:{i, j:undefined, 'n-i-1':a, rule:undefined}, row:i, branch:'grid', cursor:null,
+      note: i===c ? `Row ${i} is the middle row: j = i and j = n − i − 1 both point to column ${i}, so only one star.` : `Row ${i}: stars go in column ${i} (j = i) and column ${a} (j = n − i − 1).`, snd:['loop']});
+    S.push({line:5, ev:`j = 0, 1, … ${n-1}`, snd:['loop'], dur:.6});
+    for (let j=0;j<n;j++){
+      let kind, ev, note, rule;
+      if (j===i){ kind='diag'; ev=`j == i  →  ${j} == ${i}  True  (stops checking)`; note = j===a ? `(${i}, ${j}) is the center: both rules are true, but "or" stops at the first one.` : `j = i = ${j}: on the main diagonal.`; rule='j == i'; }
+      else if (j===a){ kind='anti'; ev=`j == i False · j == n-i-1  →  ${j} == ${a}  True`; note=`j = n − i − 1 = ${a}: on the anti-diagonal.`; rule='j == n-i-1'; }
+      else { kind='miss'; ev=`${j} == ${i} False · ${j} == ${a} False`; note=`(${i}, ${j}) is on neither diagonal: print a space.`; rule='none'; }
+      const hit = kind!=='miss';
+      S.push({line:6, ev, vars:{j, rule}, cursor:{i,j}, note, dur:hit?1:.5, snd:[hit?'condT':'tick']});
+      if (hit) S.push({line:7, ev:`print('*', end="")`, out:[o('*','star')], cell:{i,j,kind,ch:'*'}, snd:['hit', kind==='anti'?n-1-j:j, kind], dur:.9});
+      else S.push({line:9, ev:`print(' ', end="")`, out:[o(' ','sp')], cell:{i,j,kind:'miss',ch:''}, snd:['space'], dur:.45});
+    }
+    S.push({line:10, ev:`print()  →  new line`, out:[o('\n')], cursor:null, rowDone:i, snd:['newline']});
+  }
+  S.push({line:null, done:true, note:`Done. An increasing line (j = i) and a decreasing line (j = n − 1 − i) cross at the center (${c}, ${c}) and make the X.`, snd:['done']});
+  return S;
+}
 
 // ---------- Program definitions ----------
 const PROGS = [
@@ -636,6 +676,19 @@ const PROGS = [
       <li>The prompt has no space or colon, so input appears glued to the text: <code>Enter an odd integer5</code>.</li>
       <li><code>or</code> stops at the first True rule, so the corner (0, 0) counts as the left wall.</li></ul>
       ${shapeBlock(SRC.n3)}` },
+  { id:'x1', file:'letterX.py', letter:'X', tag:'grid, two diagonals', src:SRC.x1, build:bX, kind:'grid', chip:'grid',
+    vars:['n','n % 2','i','j','n-i-1','rule'],
+    graph:n=>({ cols:Array.from({length:n},(_,j)=>j), lines: n%2 ? [{t:'diag'},{t:'anti'}] : [],
+      legend:[['inc','diagonal j = i (increasing)'],['dec','anti-diagonal j = n − 1 − i (decreasing)']] }),
+    notes:n=>`
+      <div class="ph"><h2>How it works</h2></div>
+      <p class="lead">The same grid scan as letterNv3.py, with the rules swapped, exactly as its comment suggests. A cell gets a star if it is on <span class="f inc">j = i</span> (rises one column per row) or on <span class="f dec">j = n − 1 − i</span> (falls one column per row).</p>
+      <p class="lead">Like the two gaps in letterN.py, the two columns always add up to n − 1. They meet in the middle row <code>n // 2</code>, which only exists as a single cell when n is odd.</p>
+      <h3>Review notes</h3>
+      <ul><li>Line 3 checks both <code>n &gt;= 3</code> and <code>n % 2 == 1</code>. Try an even size to see the else branch run.</li>
+      <li>At the center both rules are true, but <code>or</code> stops after <code>j == i</code>, so that cell is drawn by the first rule.</li>
+      <li>This file has no shape drawing in its header like the K and N files. The shape below is generated for the current size.</li></ul>
+      <h3>Target shape (n = ${n})</h3><div class="shape"><pre>${n%2 ? esc(Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>j===i||j===n-1-i?'*':' ').join('')).join('\n')) : 'n is even: only the error message is printed.'}</pre></div>` },
 ];
 
 function shapeBlock(src){
@@ -647,7 +700,7 @@ function shapeBlock(src){
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 const KW = new Set(['for','in','if','else','and','or','not']), BI = new Set(['print','range','int','input']);
 function hlPy(line){
-  const re = /(#.*$)|("(?:[^"\\]|\\.)*")|([A-Za-z_]\w*)|(\d+)/g; let out='', last=0, m;
+  const re = /(#.*$)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|([A-Za-z_]\w*)|(\d+)/g; let out='', last=0, m;
   while ((m = re.exec(line))){
     out += esc(line.slice(last, m.index));
     if (m[1]) out += `<span class="t-com">${esc(m[1])}</span>`;
@@ -713,7 +766,7 @@ function sfx(step){
 }
 
 // ---------- State ----------
-let P = Math.min(4, Math.max(0, store.get('prog', 0)));
+let P = Math.min(PROGS.length-1, Math.max(0, store.get('prog', 0)));
 let N = Math.min(9, Math.max(3, store.get('n', 5)));
 let speed = 1, playing = false, timer = null, cur = 0, steps = [];
 let showSpaces = true, autoNext = true;
@@ -741,8 +794,8 @@ function computeState(upto){
 
 // ---------- Rendering ----------
 function buildTabs(){
-  const groups = {K:[], N:[]};
-  PROGS.forEach((p,i)=>groups[p.letter].push(`<button class="tab" role="tab" id="tab-${p.id}" data-i="${i}" aria-selected="${i===P}"><b>${p.file}</b><small>${p.tag}</small></button>`));
+  const groups = {};
+  PROGS.forEach((p,i)=>(groups[p.letter] = groups[p.letter] || []).push(`<button class="tab" role="tab" id="tab-${p.id}" data-i="${i}" aria-selected="${i===P}"><b>${p.file}</b><small>${p.tag}</small></button>`));
   $('tabs').innerHTML = Object.entries(groups).map(([L,b])=>`<div class="tgroup"><span class="glyph" aria-hidden="true">${L}</span>${b.join('')}</div>`).join('');
   $('tabs').querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{ const wasPlaying = playing; stop(); loadProgram(+b.dataset.i, wasPlaying ? 'start' : 'end'); if (wasPlaying) play(); }));
 }
@@ -792,7 +845,7 @@ function render(){
     let sub = '';
     if (prog.kind==='line' && done){
       if (prog.chip==='both'){ sub = `${i} | ${N-1-i}`; } else { const pl = [...(s.plots.dec||[]),...(s.plots.inc||[])].find(p=>p.x===i); sub = pl ? `gap ${pl.y}` : ''; }
-    } else if (done) sub = prog.id==='n2' ? `- at ${i}` : 'done';
+    } else if (done) sub = prog.id==='n2' ? `- at ${i}` : prog.id==='x1' ? (i===N-1-i ? `* at ${i}` : `${Math.min(i,N-1-i)} & ${Math.max(i,N-1-i)}`) : 'done';
     chips += `<div class="chip ${br} ${done?'done':''} ${now?'now':''}"><b>i=${i}</b>${sub||'&nbsp;'}</div>`;
   }
   $('chips').innerHTML = chips;
@@ -850,7 +903,7 @@ function gridGraph(prog, s){
       const c = s.cells[i+','+j], kind = c ? c.kind : 'empty';
       const isNew = s.step.cell && s.step.cell.i===i && s.step.cell.j===j;
       g += `<rect class="cell k-${kind} ${isNew&&kind!=='miss'?'new':''}" x="${cx(j)+1.5}" y="${ry(i)+1.5}" width="${cs-3}" height="${cs-3}" rx="4"/>`;
-      if (c && c.ch) g += `<text class="cch ${kind==='hit'||kind==='diag'?'f-inc':kind==='wall'?'f-wall':'f-ink'}" x="${cx(j)+cs/2}" y="${ry(i)+cs/2+1}">${esc(c.ch)}</text>`;
+      if (c && c.ch) g += `<text class="cch ${kind==='hit'||kind==='diag'?'f-inc':kind==='wall'?'f-wall':kind==='anti'?'f-dec':'f-ink'}" x="${cx(j)+cs/2}" y="${ry(i)+cs/2+1}">${esc(c.ch)}</text>`;
     });
   }
   const c0 = j => cx(j)+cs/2, r0 = i => ry(i)+cs/2;
@@ -858,6 +911,9 @@ function gridGraph(prog, s){
     if (L.t==='diag'){
       g += `<line class="s-inc" stroke-width="2.5" stroke-dasharray="7 5" stroke-linecap="round" opacity=".75" x1="${c0(0)-cs*.35}" y1="${r0(0)-cs*.35}" x2="${c0(n-1)+cs*.35}" y2="${r0(n-1)+cs*.35}"/>`;
       g += `<text class="flab f-inc halo" x="${c0(n-1)+cs*.45}" y="${r0(n-1)+cs*.55}">${prog.id==='n3'?'i = j':'j = i'}</text>`;
+    } else if (L.t==='anti'){
+      g += `<line class="s-dec" stroke-width="2.5" stroke-dasharray="7 5" stroke-linecap="round" opacity=".75" x1="${c0(n-1)+cs*.35}" y1="${r0(0)-cs*.35}" x2="${c0(0)-cs*.35}" y2="${r0(n-1)+cs*.35}"/>`;
+      g += `<text class="flab f-dec halo" x="${c0(n-1)+cs*.45}" y="${r0(0)-cs*.3}">j = n−1−i</text>`;
     } else {
       g += `<line class="s-wall" stroke-width="2.5" stroke-dasharray="7 5" stroke-linecap="round" opacity=".75" x1="${c0(L.j)}" y1="${mt-2}" x2="${c0(L.j)}" y2="${ry(n-1)+cs+4}"/>`;
       g += `<text class="flab f-wall halo" x="${c0(L.j)}" y="${H-4}" text-anchor="middle">${L.label}</text>`;

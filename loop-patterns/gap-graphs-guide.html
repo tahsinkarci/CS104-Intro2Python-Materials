@@ -10,18 +10,12 @@
 <style>
 /* Layout: a field manual for the app. Numbered map first, then one card per control and panel. Same tokens as the app. */
 :root{
-  --paper:#f4f7fb; --card:#ffffff; --grid:#e3e9f2; --grid2:#d3dce8; --ink:#17212e; --muted:#5a6779;
-  --dec:#d6453a; --inc:#2c6cd4; --wall:#178a73; --hl:#fff1b8; --hlbar:#e8b400; --miss:#f6f8fb;
+  --paper:#f7f7f5; --card:#ffffff; --grid:#ebebe8; --grid2:#d9d9d5; --ink:#1c1c1c; --muted:#616161;
+  --dec:#d6453a; --inc:#2c6cd4; --wall:#178a73; --hl:#fff1b8; --hlbar:#e8b400; --miss:#f6f6f4;
   --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --mono:"JetBrains Mono", Consolas, "Courier New", monospace;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --paper:#0d1828; --card:#122136; --grid:#172a44; --grid2:#24395a; --ink:#e4ecf7; --muted:#93a4bb;
-  --dec:#ff7b6e; --inc:#6ea8ff; --wall:#4fd1b5; --hl:#2c3a2a; --hlbar:#e8c043; --miss:#0f1c2f; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --paper:#0d1828; --card:#122136; --grid:#172a44; --grid2:#24395a; --ink:#e4ecf7; --muted:#93a4bb;
-  --dec:#ff7b6e; --inc:#6ea8ff; --wall:#4fd1b5; --hl:#2c3a2a; --hlbar:#e8c043; --miss:#0f1c2f; color-scheme:dark}
 
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--body);
@@ -135,6 +129,8 @@ kbd{font-size:12px;border:1px solid var(--grid2);border-bottom-width:2px;border-
 .tw{overflow-x:auto}
 .sw{display:inline-block;width:22px;height:8px;border-radius:3px;vertical-align:middle;margin-right:6px}
 .sw.hl{background:var(--hl);outline:1px solid var(--hlbar)}
+/* Monospace text keeps == and >= as separate characters (must come after every font: shorthand). */
+.code,.con,.vars,code,kbd,pre{font-variant-ligatures:none;font-feature-settings:"calt" 0,"liga" 0}
 </style>
 
 <div class="wrap">
@@ -145,7 +141,7 @@ kbd{font-size:12px;border:1px solid var(--grid2);border-bottom-width:2px;border-
       <span>For any inconvenience or suggestion: <a href="mailto:tahsin.karci@ozu.edu.tr">tahsin.karci@ozu.edu.tr</a></span>
       <span class="by">Animated by Claude <svg class="mascot" viewBox="0 0 12 10" shape-rendering="crispEdges" aria-hidden="true"><g fill="var(--claude)"><rect x="2" y="1" width="8" height="6"/><rect x="0" y="3" width="2" height="2"/><rect x="10" y="3" width="2" height="2"/><rect x="2" y="7" width="1" height="2"/><rect x="4" y="7" width="1" height="2"/><rect x="7" y="7" width="1" height="2"/><rect x="9" y="7" width="1" height="2"/></g><g fill="var(--shades)"><rect x="4" y="2" width="1" height="2"/><rect x="7" y="2" width="1" height="2"/></g></svg></span>
     </div>
-    <p class="lede">How to use the K and N Gap Graphs animation: what each part of the screen shows and what every button does. The pictures below are drawn with the app's own styles, so they look the same as the real controls.</p>
+    <p class="lede">How to use the K, N and X Gap Graphs animation: what each part of the screen shows and what every button does. The pictures below are drawn with the app's own styles, so they look the same as the real controls.</p>
     <a class="open" href="gap-graphs.html">Open the app →</a>
   </header>
 
@@ -171,8 +167,9 @@ kbd{font-size:12px;border:1px solid var(--grid2);border-bottom-width:2px;border-
         <div class="shot">
           <div class="tgroup"><span class="glyph">K</span><span class="tab sel-tab"><b>letterK.py</b><small>down, then up</small></span><span class="tab"><b>letterKv2.py</b><small>anchored at k//2</small></span></div>
           <div class="tgroup"><span class="glyph">N</span><span class="tab"><b>letterN.py</b><small>two opposite gaps</small></span><span class="tab"><b>letterNv2.py</b><small>grid, j = i</small></span><span class="tab"><b>letterNv3.py</b><small>grid, three rules</small></span></div>
+          <div class="tgroup"><span class="glyph">X</span><span class="tab"><b>letterX.py</b><small>grid, two diagonals</small></span></div>
         </div>
-        <p>Pick which of the five Python files to animate. The small line under each name says which method it uses. The dark tab is the one on screen. If you switch while the animation is playing, the new file starts from the beginning.</p>
+        <p>Pick which of the six Python files to animate. The small line under each name says which method it uses. The dark tab is the one on screen. If you switch while the animation is playing, the new file starts from the beginning.</p>
       </div>
     </div>
   </section>
@@ -244,7 +241,7 @@ kbd{font-size:12px;border:1px solid var(--grid2);border-bottom-width:2px;border-
         <div class="shot"><span class="chk"><span class="box"></span> next file</span><span class="chk"><span class="box"></span> show spaces</span></div>
         <h3>Next file / Show spaces</h3>
         <ul>
-          <li><b>next file:</b> when one file finishes, Play continues with the next tab, so all five run as one tour.</li>
+          <li><b>next file:</b> when one file finishes, Play continues with the next tab, so all six run as one tour.</li>
           <li><b>show spaces:</b> draws each printed space as a dot in the output, so you can count them. Turn it off to see the plain letter.</li>
         </ul>
       </div>
@@ -286,7 +283,7 @@ kbd{font-size:12px;border:1px solid var(--grid2);border-bottom-width:2px;border-
         <h3><span class="num">5</span>Graph</h3>
         <ul>
           <li><b>Gap graph</b> (K files and letterN.py): x is the row <code>i</code>, y is the number of spaces. A point appears each time spaces are printed.</li>
-          <li><b>Grid graph</b> (letterNv2.py, letterNv3.py): every cell (row <code>i</code>, column <code>j</code>) lights up as it is checked. Teal cells match a wall (<code>j = 0</code> or <code>j = n − 1</code>), blue cells match the diagonal <code>i = j</code>, and pale cells match nothing and print a space. The yellow outline is the cell being checked now.</li>
+          <li><b>Grid graph</b> (letterNv2.py, letterNv3.py, letterX.py): every cell (row <code>i</code>, column <code>j</code>) lights up as it is checked. Teal cells match a wall (<code>j = 0</code> or <code>j = n − 1</code>), blue cells match the diagonal <code>i = j</code>, red cells match the X's anti-diagonal <code>j = n − 1 − i</code>, and pale cells match nothing and print a space. The yellow outline is the cell being checked now.</li>
           <li>Dashed lines show where the formula goes. The yellow band is the current row, and the gray dashed line marks where a K switches from going down to going up.</li>
         </ul>
       </div>
